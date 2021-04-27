@@ -34,14 +34,17 @@ Save and exit from the text editor.
 
 You need to update the required permission on the bash script, Use the following command for the same.
 
-`$ sudo chmod +x azcli.sh`
+```
+chmod +x azcli.sh
+```
 
 ## Step 3: Install the AZ CLI 
 
 You need to use the given command to install the Azure CLI  on Ubuntu machine.
 
-``$ sh azcli.sh`` 
-
+```
+sh azcli.sh 
+```
 
 Reference URL - https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt
 
