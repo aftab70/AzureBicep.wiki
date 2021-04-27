@@ -99,6 +99,7 @@ bicep --help
 
 ## Step 1: Open the PowerShell and execute the given command one by one on the terminal.
 
+```
 # Create the install folder
 $installPath = "$env:USERPROFILE\.bicep"
 $installDir = New-Item -ItemType Directory -Path $installPath -Force
@@ -107,9 +108,11 @@ $installDir.Attributes += 'Hidden'
 $currentPath = (Get-Item -path "HKCU:\Environment" ).GetValue('Path', '', 'DoNotExpandEnvironmentNames')
 if (-not $currentPath.Contains("%USERPROFILE%\.bicep")) { setx PATH ($currentPath + ";%USERPROFILE%\.bicep") }
 if (-not $env:path.Contains($installPath)) { $env:path += ";$installPath" }
-
+```
 ## Step 2: Verify the Bicep version
 
 To get the Bicep version on your Window machine, You need to execute the following commnd.
 
+```
 bicep --help
+```
