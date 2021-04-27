@@ -8,6 +8,7 @@ You need to create a bash script with named azcli.sh and paste the following com
 
 Paste the following command.
 
+```
 #!/bin/bash
 
 curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
@@ -23,6 +24,7 @@ echo "deb [arch=amd64] https://packages.microsoft.com/repos/azure-cli/ $AZ_REPO 
 
 sudo apt-get update
 sudo apt-get install azure-cli
+```
 
 Save and exit from the text editor.
 
