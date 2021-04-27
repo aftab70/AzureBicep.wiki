@@ -34,15 +34,14 @@ You need to update the required permission on the bash script, Use the following
 
 ## Step 3: Install the AZ CLI 
 
-You neeed to use the given commamd to install the Azure CLI  on Ubuntu machine.
+You need to use the given command to install the Azure CLI  on Ubuntu machine.
 
 ``$ sh azcli.sh`` 
 
 
 Reference URL - https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt
 
-########################################################################################################################################
-
+---------------------------------------------------------------------------------------------------------------------------
 
 # Installation process of Azure Bicep on Linux.
 
@@ -56,11 +55,9 @@ and Paste the following bash scripts in the azure-bicep.sh.
 
 #!/bin/bash
 
-# Fetch the latest Bicep CLI binary
+
 curl -Lo bicep.bin https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
-# Mark it as executable
 chmod +x ./bicep.bin
-# Add bicep to your PATH (requires admin)
 sudo mv ./bicep.bin /usr/local/bin/bicep
 
 After that you need to save and exit from your text editor. 
@@ -81,7 +78,7 @@ After that you need to verify the bicep's installed version by using the given c
 
 bicep --help
 
-#############################################################################################################################
+--------------------------------------------------------------------------------------------------------------------------------
 
 # Manual installation process of Azure Bicep on Window 10 using PowerShell.
 
@@ -91,9 +88,7 @@ bicep --help
 $installPath = "$env:USERPROFILE\.bicep"
 $installDir = New-Item -ItemType Directory -Path $installPath -Force
 $installDir.Attributes += 'Hidden'
-# Fetch the latest Bicep CLI binary
 (New-Object Net.WebClient).DownloadFile("https://github.com/Azure/bicep/releases/latest/download/bicep-win-x64.exe", "$installPath\bicep.exe")
-# Add bicep to your PATH
 $currentPath = (Get-Item -path "HKCU:\Environment" ).GetValue('Path', '', 'DoNotExpandEnvironmentNames')
 if (-not $currentPath.Contains("%USERPROFILE%\.bicep")) { setx PATH ($currentPath + ";%USERPROFILE%\.bicep") }
 if (-not $env:path.Contains($installPath)) { $env:path += ";$installPath" }
